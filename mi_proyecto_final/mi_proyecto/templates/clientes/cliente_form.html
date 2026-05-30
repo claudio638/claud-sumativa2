@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Nuevo Cliente{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="d-flex align-items-center gap-2 mb-3">
+      <a href="{% url 'inicio' %}" class="btn btn-sm btn-outline-secondary">← Volver</a>
+      <h4 class="mb-0 ms-1 fw-semibold">Nuevo registro</h4>
+    </div>
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label for="{{ form.nombre.id_for_label }}" class="form-label fw-semibold">{{ form.nombre.label }}</label>
+            {{ form.nombre }}
+            {% if form.nombre.errors %}<div class="text-danger small mt-1">{% for e in form.nombre.errors %}{{ e }}{% endfor %}</div>{% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label for="{{ form.correo.id_for_label }}" class="form-label fw-semibold">{{ form.correo.label }}</label>
+            {{ form.correo }}
+            {% if form.correo.errors %}<div class="text-danger small mt-1">{% for e in form.correo.errors %}{{ e }}{% endfor %}</div>{% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label for="{{ form.telefono.id_for_label }}" class="form-label fw-semibold">{{ form.telefono.label }}</label>
+            {{ form.telefono }}
+            <div class="form-text">Ej: <code>+56 9 8765 4321</code> o <code>987654321</code></div>
+            {% if form.telefono.errors %}<div class="text-danger small mt-1">{% for e in form.telefono.errors %}{{ e }}{% endfor %}</div>{% endif %}
+          </div>
+
+          <div class="mb-4">
+            <label for="{{ form.rut.id_for_label }}" class="form-label fw-semibold">{{ form.rut.label }}</label>
+            {{ form.rut }}
+            <div class="form-text">Ej: <code>12.345.678-5</code></div>
+            {% if form.rut.errors %}<div class="text-danger small mt-1">{% for e in form.rut.errors %}{{ e }}{% endfor %}</div>{% endif %}
+          </div>
+
+          {% if form.non_field_errors %}<div class="alert alert-danger py-2">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg fw-semibold">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

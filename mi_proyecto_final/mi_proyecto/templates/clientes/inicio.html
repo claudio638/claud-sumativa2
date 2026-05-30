@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5 text-center">
+    <h1 class="h3 mb-2 fw-semibold">Registro de clientes</h1>
+    <p class="text-muted mb-5">¿Qué deseas hacer?</p>
+
+    <a href="{% url 'crear_cliente' %}" class="text-decoration-none">
+      <div class="card border-0 shadow-sm mb-3 p-3 d-flex flex-row align-items-center gap-3">
+        <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center flex-shrink-0" style="width:52px;height:52px;font-size:22px">➕</div>
+        <div class="text-start">
+          <p class="fw-semibold mb-0 text-dark">Nuevo registro</p>
+          <p class="text-muted small mb-0">Crea un cliente con todos sus datos</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="{% url 'registrar' %}" class="text-decoration-none">
+      <div class="card border-0 shadow-sm mb-3 p-3 d-flex flex-row align-items-center gap-3">
+        <div class="rounded-circle bg-success bg-opacity-10 d-flex align-items-center justify-content-center flex-shrink-0" style="width:52px;height:52px;font-size:22px">✅</div>
+        <div class="text-start">
+          <p class="fw-semibold mb-0 text-dark">Registrar</p>
+          <p class="text-muted small mb-0">Ingresa solo tu correo — suma al contador</p>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+{% endblock %}
